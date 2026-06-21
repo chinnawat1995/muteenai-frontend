@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------------
+   Design tokens (handoff: Mutelu — Theme 1 · Temple-Gold)
+   Exposed as Tailwind v4 theme variables so utilities like `bg-gold`,
+   `text-night`, `border-hair` are generated automatically.
+---------------------------------------------------------------------------- */
+@theme {
+  --color-gold: #c9a227;
+  --color-gold-light: #e7c25c;
+  --color-saffron: #e8943a;
+  --color-saffron-deep: #c9772f;
+  --color-night: #2a2150;
+  --color-night-900: #1b1538;
+  --color-night-700: #3a2d6b;
+  --color-night-750: #241b45;
+  --color-cream: #fbf5e9;
+  --color-muted: #8b8398;
+  --color-faint: #a8a2b2;
+  --color-success: #3c8a5a;
+  --color-warn: #b5683a;
+  --color-danger: #e84545;
+  --color-star: #e7a13a;
+  --color-hair: rgba(42, 33, 80, 0.08);
+  /* credit wallet accents */
+  --color-mint: #eef3ec; /* green-bg: top-up / bonus chips */
+  --color-rose: #b5485a; /* credit-out amount */
+  --color-rose-soft: #fbe8e8; /* spend chip bg */
+  --color-sand: #f3ead6; /* bonus chip bg */
+
+  --font-body: "Mali", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Chonburi", ui-serif, Georgia, serif;
+
+  --shadow-card: 0 4px 14px rgba(42, 33, 80, 0.08);
+  --shadow-elevated: 0 8px 22px rgba(42, 33, 80, 0.12);
+  --shadow-gold: 0 6px 18px rgba(201, 162, 39, 0.4);
+
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    /* dark sacred page backdrop behind the centered phone screen */
+    background: radial-gradient(120% 80% at 20% 0%, #2a2150 0%, #1b1538 55%, #15102b 100%);
+    color: var(--color-night);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Reusable backgrounds (gradients + starfields from the prototype)
+---------------------------------------------------------------------------- */
+@utility bg-page-night {
+  background: radial-gradient(120% 80% at 20% 0%, #2a2150 0%, #1b1538 55%, #15102b 100%);
+}
+@utility bg-gold-grad {
+  background: linear-gradient(135deg, #e7c25c, #c9a227);
+}
+@utility bg-hero-night {
+  background:
+    radial-gradient(1.5px 1.5px at 30% 25%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 70% 40%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 85% 20%, rgba(255, 255, 255, 0.5), transparent),
+    linear-gradient(140deg, #3a2d6b, #241b45);
+}
+/* Top inset that clears the device status bar / notch (env safe-area) while
+   still giving a small gap on browsers where the inset is 0. */
+@utility pt-safe {
+  padding-top: calc(env(safe-area-inset-top) + 0.875rem);
+}
+@utility bg-starfield {
+  background:
+    radial-gradient(1.5px 1.5px at 18% 18%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.5px 1.5px at 72% 14%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 40% 32%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 85% 40%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 26% 52%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 64% 60%, rgba(255, 255, 255, 0.45), transparent),
+    linear-gradient(180deg, #2e2356, #1b1538);
+}
+
+/* ----------------------------------------------------------------------------
+   Crystal-ball orb animations (respect prefers-reduced-motion)
+---------------------------------------------------------------------------- */
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes orbGlow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+@keyframes orbSwirl {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes orbTwinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-orb-float {
+  animation: orbFloat 3.4s ease-in-out infinite;
+}
+.animate-orb-glow {
+  animation: orbGlow 2.6s ease-in-out infinite;
+}
+.animate-orb-swirl {
+  animation: orbSwirl 7s linear infinite;
+}
+.animate-orb-twinkle {
+  animation: orbTwinkle 1.9s ease-in-out infinite;
+}
+
+/*
+ * The crystal-ball orb is the app's signature element, so all of its motion
+ * (float, glow, swirl, twinkle) runs regardless of prefers-reduced-motion.
+ * Any future non-essential animations should still be disabled under the
+ * reduced-motion media query for accessibility.
+ */
+
+/* ----------------------------------------------------------------------------
+   Onboarding step transitions — slide + fade, direction-aware. Keyed remounts
+   in OnboardingPage retrigger these. Runs regardless of prefers-reduced-motion
+   to stay consistent with the signature orb motion.
+---------------------------------------------------------------------------- */
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes stepInBack {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.animate-step-in {
+  animation: stepIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-step-back {
+  animation: stepInBack 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ----------------------------------------------------------------------------
+   Credit wallet: coin sparkle + top-up bottom sheet
+---------------------------------------------------------------------------- */
+@keyframes coinShine {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-coin-shine {
+  animation: coinShine 2.2s ease-in-out infinite;
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-sheet-up {
+  animation: sheetUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-backdrop-in {
+  animation: backdropIn 0.25s ease both;
+}
+
+/* hide scrollbars on horizontal carousels */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

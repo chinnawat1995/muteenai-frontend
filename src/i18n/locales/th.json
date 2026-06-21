@@ -1,0 +1,158 @@
+{
+  "nav": {
+    "home": "หน้าแรก",
+    "places": "สถานที่",
+    "horoscope": "ดูดวง",
+    "credit": "เครดิต",
+    "profile": "ฉัน"
+  },
+  "common": {
+    "credits": "เครดิต",
+    "km": "กม.",
+    "openNow": "เปิดอยู่",
+    "seeAll": "ดูทั้งหมด",
+    "copy": "คัดลอก",
+    "readMore": "อ่านเพิ่มเติม"
+  },
+  "home": {
+    "greeting": "สวัสดี, {{name}}",
+    "todayGood": "วันนี้เป็นวันดี ✦",
+    "dailyTitle": "ดวงวันนี้",
+    "luckyColor": "สีมงคล: {{color}}",
+    "luckyNumber": "เลข {{numbers}}",
+    "featurePlaces": "สถานที่",
+    "featurePlacesSub": "วัด · ศาลเจ้า",
+    "featureHoroscope": "ดูดวง",
+    "featureHoroscopeSub": "วิดีโอคอล",
+    "nearby": "ใกล้คุณ"
+  },
+  "places": {
+    "title": "สถานที่ศักดิ์สิทธิ์",
+    "tabList": "รายการ",
+    "tabMap": "แผนที่",
+    "searchPlaceholder": "ค้นหาวัด ศาลเจ้า...",
+    "filterAll": "ทั้งหมด",
+    "filterLove": "ความรัก",
+    "filterMoney": "การเงิน"
+  },
+  "detail": {
+    "openTime": "เวลาเปิด",
+    "entryFee": "ค่าเข้า",
+    "shrines": "จุดสักการะ",
+    "about": "เกี่ยวกับสถานที่",
+    "howToPray": "วิธีขอพร",
+    "photos": "ภาพถ่าย",
+    "offerings": "ของไหว้แนะนำ",
+    "location": "ที่ตั้ง",
+    "reviews": "รีวิว",
+    "navigate": "นำทางไปที่นี่",
+    "reviewsCount": "{{count}} รีวิว",
+    "closesAt": "เปิดอยู่ ถึง {{time}}"
+  },
+  "readers": {
+    "title": "ดูดวงกับหมอดู",
+    "subtitle": "วิดีโอคอลตัวต่อตัว · {{count}} คนออนไลน์",
+    "ctaLive": "ดูเลย",
+    "ctaBook": "จองคิว",
+    "priceCredits": "{{price}} เครดิต"
+  },
+  "call": {
+    "live": "สด · {{name}}",
+    "selfCam": "กล้องคุณ",
+    "connecting": "กำลังเชื่อมต่อ..."
+  },
+  "credit": {
+    "balanceTitle": "เครดิตของฉัน",
+    "creditsSuffix": "เครดิต",
+    "balanceSub": "≈ ฿{{thb}} · ใช้จ่ายค่าดูดวงได้",
+    "topup": "เติมเครดิต",
+    "refresh": "รีเฟรชยอดเงิน",
+    "packagesTitle": "เลือกแพ็กเกจ",
+    "packagesHint": "ยิ่งเติมมาก ยิ่งคุ้ม",
+    "popular": "ยอดนิยม",
+    "bonus": "+{{pct}}%",
+    "activityTitle": "ประวัติการใช้งาน",
+    "sheet": {
+      "title": "เติม {{credits}} เครดิต",
+      "sub": "รับโบนัส +{{bonus}} เครดิต · ยอดรวม {{total}}",
+      "subNoBonus": "ยอดรวม {{total}} เครดิต",
+      "summaryTotal": "{{total}} เครดิต",
+      "summaryNote": "รวมโบนัสแล้ว",
+      "methodsTitle": "วิธีชำระเงิน",
+      "promptpay": "พร้อมเพย์ / QR",
+      "card": "บัตรเครดิต / เดบิต",
+      "truemoney": "TrueMoney Wallet",
+      "pay": "จ่าย ฿{{thb}}",
+      "paying": "กำลังชำระเงิน..."
+    }
+  },
+  "profile": {
+    "stats": {
+      "readings": "ดูดวงแล้ว",
+      "savedPlaces": "สถานที่บันทึก",
+      "luckyItems": "ของมงคล"
+    },
+    "menu": {
+      "history": "ประวัติการดูดวง",
+      "saved": "สถานที่ที่บันทึกไว้",
+      "lucky": "ของมงคลของฉัน",
+      "settings": "ตั้งค่า"
+    },
+    "version": "Mutelu · v1.0"
+  },
+  "onboarding": {
+    "stepOf": "ขั้นตอน {{current}}/{{total}}",
+    "back": "ย้อนกลับ",
+    "next": "ถัดไป",
+    "welcome": {
+      "title": "มูเตลู",
+      "tagline": "ดูดวง ขอพร เสริมดวงชะตา\nในที่เดียว",
+      "cta": "เริ่มต้น"
+    },
+    "identity": {
+      "title": "เรียกคุณว่าอะไรดี?",
+      "subtitle": "เพื่อทักทายและทำนายให้ตรงกับคุณ",
+      "nameLabel": "ชื่อเล่น",
+      "namePlaceholder": "เช่น มะลิ",
+      "genderLabel": "เพศ",
+      "genderFemale": "หญิง",
+      "genderMale": "ชาย",
+      "genderOther": "อื่น ๆ"
+    },
+    "birth": {
+      "title": "เกิดวันไหน?",
+      "subtitle": "ใช้คำนวณราศีและดวงชะตาของคุณ",
+      "dateLabel": "วันเกิด",
+      "age": "อายุ {{age}} ปี"
+    },
+    "interests": {
+      "title": "อยากรู้เรื่องอะไร?",
+      "subtitle": "เลือกได้มากกว่า 1 ข้อ เพื่อแนะนำหมอดูให้ตรงใจ",
+      "love": "ความรัก",
+      "career": "การงาน",
+      "money": "การเงิน",
+      "health": "สุขภาพ",
+      "luck": "โชคลาภ"
+    },
+    "reveal": {
+      "title": "ราศีของคุณคือ",
+      "animal": "{{label}}",
+      "notifyTitle": "รับดวงประจำวัน",
+      "notifySub": "เราจะส่งคำทำนายให้ทุกเช้า",
+      "cta": "เข้าสู่แอป",
+      "saving": "กำลังบันทึก..."
+    },
+    "errors": {
+      "name": "กรุณากรอกชื่อ",
+      "gender": "กรุณาเลือกเพศ",
+      "birthDate": "กรุณาเลือกวันเกิดที่ถูกต้อง",
+      "interests": "เลือกอย่างน้อย 1 ข้อ"
+    }
+  },
+  "auth": {
+    "connecting": "กำลังเข้าสู่ระบบด้วย LINE...",
+    "errorTitle": "เข้าสู่ระบบไม่สำเร็จ",
+    "errorSub": "เชื่อมต่อ LINE ไม่สำเร็จ\nกรุณาลองใหม่อีกครั้ง",
+    "retry": "ลองใหม่"
+  }
+}
